@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nexlume — Conseil & Développement Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #08090d;
+      --bg2: #0f1118;
+      --card: #13161f;
+      --accent: #c8ff57;
+      --accent2: #57d4ff;
+      --text: #e6e8f0;
+      --muted: #6b7290;
+      --border: rgba(255,255,255,0.07);
+      --r: 12px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 99;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 6%;
+      background: rgba(8,9,13,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2.2rem; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: .93rem; transition: color .2s; }
+    nav ul a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: #08090d;
+      padding: .5rem 1.3rem; border-radius: 50px;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .88rem;
+      text-decoration: none; transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 9rem 6% 6rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(200,255,87,.08); border: 1px solid rgba(200,255,87,.2);
+      color: var(--accent); border-radius: 50px;
+      padding: .4rem 1rem; font-size: .82rem; font-weight: 500;
+      margin-bottom: 2rem; letter-spacing: .04em;
+    }
+    .hero-badge::before { content: '●'; font-size: .55rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+    h1.hero-title {
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 800; letter-spacing: -2px;
+      max-width: 820px; margin-bottom: 1.5rem;
+    }
+    h1.hero-title em { font-style: italic; color: var(--accent); }
+    .hero-sub { max-width: 560px; color: var(--muted); font-size: 1.05rem; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #08090d;
+      padding: .85rem 2rem; border-radius: 50px;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem;
+      text-decoration: none; transition: transform .2s, opacity .2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); opacity: .9; }
+    .btn-ghost {
+      border: 1px solid var(--border); color: var(--text);
+      padding: .85rem 2rem; border-radius: 50px;
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: .95rem;
+      text-decoration: none; transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: rgba(200,255,87,.05); }
+    .orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; opacity: .18; }
+    .orb1 { width: 600px; height: 600px; background: var(--accent); top: -120px; right: -100px; }
+    .orb2 { width: 400px; height: 400px; background: var(--accent2); bottom: 0; left: 30%; }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      margin-top: 4rem; padding-top: 3rem;
+      border-top: 1px solid var(--border); width: 100%;
+    }
+    .stat-item { display: flex; flex-direction: column; gap: .2rem; }
+    .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: .82rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+    section { padding: 6rem 6%; }
+    .section-label {
+      font-size: .78rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    h2.section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -1px;
+      max-width: 620px; margin-bottom: 1.2rem;
+    }
+    .section-desc { color: var(--muted); max-width: 540px; margin-bottom: 3rem; }
+
+    #how { background: var(--bg2); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+    .step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 2rem;
+      transition: border-color .25s, transform .25s;
+      position: relative; overflow: hidden;
+    }
+    .step:hover { border-color: rgba(200,255,87,.3); transform: translateY(-4px); }
+    .step-num {
+      font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800;
+      color: rgba(200,255,87,.08); line-height: 1;
+      position: absolute; top: 1rem; right: 1.2rem;
+    }
+    .step-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .6rem; }
+    .step p { font-size: .9rem; color: var(--muted); }
+    .step-tag {
+      display: inline-block; margin-top: 1rem;
+      background: rgba(200,255,87,.1); color: var(--accent);
+      border-radius: 50px; padding: .25rem .75rem; font-size: .75rem; font-weight: 600;
+    }
+
+    #services { background: var(--bg); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .service-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 2rem;
+      transition: border-color .25s, transform .25s;
+    }
+    .service-card:hover { border-color: rgba(87,212,255,.3); transform: translateY(-3px); }
+    .service-card .icon { font-size: 2rem; margin-bottom: 1.2rem; }
+    .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .7rem; }
+    .service-card p { font-size: .9rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+    .tag {
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      border-radius: 50px; padding: .2rem .7rem; font-size: .75rem; color: var(--muted);
+    }
+
+    #about { background: var(--bg2); }
+    .about-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: center; }
+    .about-photo {
+      width: 100%; aspect-ratio: 4/5; border-radius: var(--r);
+      background: linear-gradient(135deg, #1a2030 0%, #0f1820 100%);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem; position: relative; overflow: hidden;
+    }
+    .about-text h2 { margin-bottom: 1rem; }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: .95rem; }
+    .about-skills { display: flex; flex-direction: column; gap: .7rem; margin: 1.5rem 0; }
+    .skill-row { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; }
+    .skill-row span:first-child { color: var(--text); }
+    .skill-bar-wrap { width: 55%; height: 4px; background: rgba(255,255,255,.07); border-radius: 99px; }
+    .skill-bar { height: 100%; background: var(--accent); border-radius: 99px; }
+    .langs { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .lang {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: .6rem 1rem; font-size: .85rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+
+    .xp-list { display: flex; flex-direction: column; gap: .8rem; margin-top: 2rem; }
+    .xp-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r); padding: .9rem 1.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .xp-item strong { font-size: .92rem; }
+    .xp-item span { font-size: .8rem; color: var(--muted); }
+    .xp-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-right: .8rem;
+    }
+    .xp-left { display: flex; align-items: center; gap: 0; }
+
+    #contact { background: var(--bg); }
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-info h2 { margin-bottom: 1rem; }
+    .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: .8rem;
+      background: var(--card); border: 1px solid var(--border);
+      padding: .9rem 1.2rem; border-radius: var(--r);
+      text-decoration: none; color: var(--text); font-size: .9rem;
+      transition: border-color .2s;
+    }
+    .contact-item:hover { border-color: rgba(200,255,87,.3); }
+    .contact-item .ci-icon { font-size: 1.1rem; }
+    .contact-item span { color: var(--muted); font-size: .8rem; }
+
+    .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: var(--r); padding: 2rem; }
+    .contact-form h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .05em; }
+    input, textarea, select {
+      width: 100%;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      padding: .75rem 1rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 110px; }
+    select option { background: #13161f; }
+    .btn-submit {
+      width: 100%; background: var(--accent); color: #08090d;
+      border: none; border-radius: 50px; cursor: pointer;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: .95rem; padding: .9rem;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-submit:hover { opacity: .88; transform: translateY(-1px); }
+    .form-note { font-size: .78rem; color: var(--muted); text-align: center; margin-top: .8rem; }
+
+    footer {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 2.5rem 6%; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; font-size: .85rem; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.5rem; }
+
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .about-wrap, .contact-wrap { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Nex<span>lume</span></div>
+  <ul>
+    <li><a href="#how">Approche</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Prendre contact →</a>
+</nav>
+
+<section class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-badge">Disponible — Stage/CDD · 4 mai → 7 août 2026</div>
+  <h1 class="hero-title">Là où la <em>stratégie</em><br/>rencontre la croissance.</h1>
+  <p class="hero-sub">Nexlume accompagne les entreprises dans leur développement commercial, l'analyse de marché et la gestion de la relation client — avec rigueur, méthode et ambition.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Démarrer un projet</a>
+    <a href="#how" class="btn-ghost">Notre approche</a>
+  </div>
+  <div class="stats">
+    <div class="stat-item"><span class="stat-num">4+</span><span class="stat-label">Expériences terrain</span></div>
+    <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Langues maîtrisées</span></div>
+    <div class="stat-item"><span class="stat-num">ICN</span><span class="stat-label">Business School Paris</span></div>
+    <div class="stat-item"><span class="stat-num">48h</span><span class="stat-label">Temps de réponse</span></div>
+  </div>
+</section>
+
+<section id="how">
+  <p class="section-label">Notre approche</p>
+  <h2 class="section-title">Trois étapes vers votre prochaine victoire.</h2>
+  <p class="section-desc">Pas de blabla. Une méthode claire, orientée résultats, adaptée à votre contexte.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🎯</div>
+      <h3>Analyse & Diagnostic</h3>
+      <p>Études de marché approfondies, veille concurrentielle et identification des opportunités. Nous posons les bonnes bases avant d'agir.</p>
+      <span class="step-tag">Analyse de marché</span>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🤝</div>
+      <h3>Stratégie & Prospection</h3>
+      <p>Construction d'un plan commercial sur mesure, qualification des prospects, gestion CRM et développement d'un portefeuille client solide.</p>
+      <span class="step-tag">Business Development</span>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🚀</div>
+      <h3>Exécution & Reporting</h3>
+      <p>Accompagnement terrain, suivi des KPIs, communication client et optimisation continue. Du premier contact au résultat concret.</p>
+      <span class="step-tag">Suivi & Performance</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-label">Ce que nous faisons</p>
+  <h2 class="section-title">Des expertises qui font la différence.</h2>
+  <p class="section-desc">Issu d'expériences en cabinet IT Banque & Finance, immobilier et retail premium international, Nexlume couvre tout le spectre du développement commercial.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="icon">📊</div>
+      <h3>Développement Commercial</h3>
+      <p>Prospection ciblée, qualification de leads et suivi d'un portefeuille clients. Approche data-driven avec outils CRM modernes et bases de données structurées.</p>
+      <div class="tags"><span class="tag">CRM</span><span class="tag">Prospection</span><span class="tag">Lead Gen</span></div>
+    </div>
+    <div class="service-card">
+      <div class="icon">🔍</div>
+      <h3>Analyse de Marché</h3>
+      <p>Études sectorielles, analyse concurrentielle et identification d'opportunités. Des rapports clairs et actionnables pour décider avec confiance.</p>
+      <div class="tags"><span class="tag">Veille</span><span class="tag">Reporting</span><span class="tag">Excel</span></div>
+    </div>
+    <div class="service-card">
+      <div class="icon">💬</div>
+      <h3>Relation Client & Communication</h3>
+      <p>Gestion de comptes, communication interculturelle et suivi satisfaction. Expérience en environnements premium et clients internationaux (Lacoste Champs-Élysées).</p>
+      <div class="tags"><span class="tag">CRM</span><span class="tag">Service client</span><span class="tag">Multilingue</span></div>
+    </div>
+    <div class="service-card">
+      <div class="icon">🏦</div>
+      <h3>Conseil Finance & Stratégie</h3>
+      <p>Compétences en comptabilité financière, stratégie d'entreprise et analyse sectorielle. Sensibilité particulière au secteur Banque, Finance & IT.</p>
+      <div class="tags"><span class="tag">Finance</span><span class="tag">Stratégie</span><span class="tag">Comptabilité</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-photo">👤</div>
+    <div class="about-text">
+      <p class="section-label">Le fondateur</p>
+      <h2 class="section-title">Damien LE BRUN</h2>
+      <p>Étudiant en 2ème année de <strong>Bachelor in Management à ICN Business School</strong> (Paris La Défense), avec une spécialisation cible en <strong>banque et finance</strong>. Passé par Lacoste, le cabinet IT SIJO, l'immobilier et la publicité — j'ai construit une vision terrain du business.</p>
+      <p>Adaptable, orienté résultats, à l'aise dans des environnements multiculturels. Je combine analyse rigoureuse et sens du relationnel pour créer de la valeur concrète pour mes partenaires.</p>
+
+      <div class="about-skills">
+        <div class="skill-row"><span>Analyse de marché</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+        <div class="skill-row"><span>Gestion CRM & Base de données</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+        <div class="skill-row"><span>Business Communication</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-row"><span>Comptabilité & Finance</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+        <div class="skill-row"><span>Excel & Reporting</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:83%"></div></div></div>
+      </div>
+
+      <div class="xp-list">
+        <div class="xp-item">
+          <div class="xp-left"><div class="xp-dot"></div><strong>Business Developer Junior — SIJO Cabinet IT B&F</strong></div>
+          <span>Mai–Juil 2025</span>
+        </div>
+        <div class="xp-item">
+          <div class="xp-left"><div class="xp-dot"></div><strong>Conseiller de vente — Lacoste Champs-Élysées</strong></div>
+          <span>Depuis Oct 2025</span>
+        </div>
+        <div class="xp-item">
+          <div class="xp-left"><div class="xp-dot"></div><strong>Agent immobilier — Agence Bourguignons Raspail</strong></div>
+          <span>Jan–Mars 2024</span>
+        </div>
+        <div class="xp-item">
+          <div class="xp-left"><div class="xp-dot"></div><strong>Assistant de direction — NETA Agence Pub</strong></div>
+          <span>Avr–Juin 2023</span>
+        </div>
+      </div>
+
+      <div class="langs">
+        <div class="lang">🇫🇷 Français — Natif</div>
+        <div class="lang">🇬🇧 Anglais — B2</div>
+        <div class="lang">🇪🇸 Espagnol — B1</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Prêt à construire quelque chose ensemble ?</h2>
+      <p>Parlez-moi de votre projet. Je reviens vers vous sous 48h avec une première analyse — sans engagement, juste de la valeur.</p>
+      <div class="contact-details">
+        <a href="mailto:damien.le-brun@icn-artem.com" class="contact-item">
+          <span class="ci-icon">✉️</span>
+          <div><div>damien.le-brun@icn-artem.com</div><span>Email professionnel</span></div>
+        </a>
+        <a href="tel:0636482446" class="contact-item">
+          <span class="ci-icon">📞</span>
+          <div><div>06 36 48 24 46</div><span>Appel ou SMS</span></div>
+        </a>
+        <a href="https://linkedin.com/in/damien-le-brun" target="_blank" class="contact-item">
+          <span class="ci-icon">💼</span>
+          <div><div>linkedin.com/in/damien-le-brun</div><span>LinkedIn</span></div>
+        </a>
+        <div class="contact-item">
+          <span class="ci-icon">📍</span>
+          <div><div>Paris, France</div><span>Disponible dès le 4 mai 2026</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Démarrez votre projet</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">Prénom</label>
+          <input type="text" id="fname" placeholder="Jean" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Nom</label>
+          <input type="text" id="lname" placeholder="Dupont" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="jean@entreprise.fr" />
+      </div>
+      <div class="form-group">
+        <label for="company">Entreprise</label>
+        <input type="text" id="company" placeholder="Votre société" />
+      </div>
+      <div class="form-group">
+        <label for="service">Service souhaité</label>
+        <select id="service">
+          <option value="">Choisissez un service</option>
+          <option>Développement commercial</option>
+          <option>Analyse de marché</option>
+          <option>Relation client & CRM</option>
+          <option>Conseil Finance & Stratégie</option>
+          <option>Stage / CDD</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Votre projet</label>
+        <textarea id="message" placeholder="Décrivez votre besoin en quelques lignes..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit()">Envoyer ma demande →</button>
+      <p class="form-note">Réponse garantie sous 48h · Aucun engagement</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">Nex<span style="color:var(--accent)">lume</span> — par Damien LE BRUN</div>
+  <div class="footer-links">
+    <a href="mailto:damien.le-brun@icn-artem.com">Email</a>
+    <a href="https://linkedin.com/in/damien-le-brun" target="_blank">LinkedIn</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div>© 2026 Nexlume · Paris, France</div>
+</footer>
+
+<script>
+  function handleSubmit() {
+    const email = document.getElementById('email').value;
+    const fname = document.getElementById('fname').value;
+    if (!fname || !email) {
+      alert('Merci de remplir au minimum votre prénom et votre email.');
+      return;
+    }
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = '✓ Message envoyé !';
+    btn.style.background = '#57d4ff';
+    btn.style.color = '#08090d';
+    setTimeout(() => {
+      btn.textContent = 'Envoyer ma demande →';
+      btn.style.background = 'var(--accent)';
+    }, 3000);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.step, .service-card, .about-wrap, .contact-wrap, .xp-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity .55s ease, transform .55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
